@@ -1,0 +1,746 @@
+/* ==========================================
+   RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:"Itim",cursive;
+
+    background:linear-gradient(
+        135deg,
+        #ffd9ea 0%,
+        #ffeef6 45%,
+        #fff9fc 100%
+    );
+
+    position:relative;
+
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.background{
+
+    position:fixed;
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle at 15% 20%,
+        rgba(255,255,255,.8),
+        transparent 35%
+    ),
+
+    radial-gradient(
+        circle at 85% 25%,
+        rgba(255,255,255,.6),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 50% 90%,
+        rgba(255,255,255,.45),
+        transparent 45%
+    );
+
+    animation:bgMove 12s ease-in-out infinite alternate;
+
+    z-index:-3;
+
+}
+
+/* ==========================================
+   SPARKLES
+========================================== */
+
+.sparkles{
+
+    position:fixed;
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:-2;
+
+}
+
+.sparkles::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-100%;
+
+    background-image:
+    radial-gradient(
+        rgba(255,255,255,.9) 1px,
+        transparent 1px
+    );
+
+    background-size:38px 38px;
+
+    opacity:.35;
+
+    animation:sparkle 18s linear infinite;
+
+}
+
+/* ==========================================
+   PETAL CANVAS
+========================================== */
+
+#petalCanvas{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:-1;
+
+}
+
+/* ==========================================
+   HEART CONTAINER
+========================================== */
+
+#heartContainer{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:999;
+
+}
+
+/* ==========================================
+   MAIN
+========================================== */
+
+.container{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    perspective:1600px;
+
+}
+/* ==========================================
+   ENVELOPE
+========================================== */
+
+.envelope{
+
+    position:relative;
+
+    width:420px;
+    height:320px;
+
+    transform-style:preserve-3d;
+
+    filter:drop-shadow(
+        0 25px 45px rgba(0,0,0,.16)
+    );
+
+}
+
+/* ==========================================
+   ENVELOPE BODY
+========================================== */
+
+.envelope-body{
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:220px;
+
+    overflow:hidden;
+
+    border-radius:0 0 18px 18px;
+
+    background:linear-gradient(
+        to bottom,
+        #ffc5d8,
+        #f2a9c1
+    );
+
+    box-shadow:
+        inset 0 8px 15px rgba(255,255,255,.35),
+        0 12px 22px rgba(0,0,0,.12);
+
+    z-index:3;
+
+}
+
+/* ==========================================
+   FRONT TRIANGLE
+========================================== */
+
+.envelope-body::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:#eca8bf;
+
+    clip-path:polygon(
+        0 0,
+        50% 62%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index:5;
+
+}
+
+/* ==========================================
+   FLAP
+========================================== */
+
+.flap{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:140px;
+
+    background:linear-gradient(
+        #ffe5ef,
+        #ffc8da
+    );
+
+    clip-path:polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin:top center;
+
+    transform:rotateX(0deg);
+
+    transition:1s cubic-bezier(.25,.9,.3,1);
+
+    z-index:10;
+
+    backface-visibility:hidden;
+
+}
+
+.envelope.open .flap{
+
+    transform:rotateX(180deg);
+
+}
+
+/* ==========================================
+   WAX SEAL
+========================================== */
+
+.seal{
+
+    position:absolute;
+
+    left:50%;
+    top:118px;
+
+    transform:translateX(-50%);
+
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    background:radial-gradient(
+
+        circle at 30% 30%,
+
+        #ff97bc,
+
+        #d81f64 72%
+
+    );
+
+    box-shadow:
+
+        0 10px 20px rgba(0,0,0,.20);
+
+    transition:.25s;
+
+    z-index:20;
+
+}
+
+.seal:hover{
+
+    transform:
+        translateX(-50%)
+        scale(1.06);
+
+}
+
+.seal::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    top:14px;
+    left:18px;
+
+    background:rgba(255,255,255,.55);
+
+    filter:blur(2px);
+
+}
+/* ==========================================
+   LETTER
+========================================== */
+
+.letter{
+
+    position:absolute;
+
+    left:28px;
+    right:28px;
+
+    bottom:18px;
+
+    height:255px;
+
+    z-index:2;
+
+    transform:translateY(185px);
+
+    transition:
+        transform 1s cubic-bezier(.22,1,.36,1);
+
+}
+
+/* ==========================================
+   OPEN LETTER
+========================================== */
+
+.envelope.open .letter{
+
+    transform:translateY(-75px);
+
+}
+
+/* ==========================================
+   PAPER
+========================================== */
+
+.paper{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+
+        to bottom,
+
+        #ffffff,
+
+        #fff8fb
+
+    );
+
+    border-radius:18px;
+
+    padding:28px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    border:2px solid #ffe4ee;
+
+    overflow:hidden;
+
+    box-shadow:
+
+        0 18px 35px rgba(0,0,0,.14);
+
+}
+
+/* ==========================================
+   PAPER SHINE
+========================================== */
+
+.paper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+
+        120deg,
+
+        rgba(255,255,255,.45),
+
+        transparent 45%
+
+    );
+
+    pointer-events:none;
+
+}
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.paper h1{
+
+    color:#ff5d95;
+
+    font-size:30px;
+
+    font-weight:400;
+
+    margin-bottom:20px;
+
+    letter-spacing:.5px;
+
+}
+
+/* ==========================================
+   MESSAGE
+========================================== */
+
+.paper p{
+
+    color:#666;
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    white-space:pre-line;
+
+    max-width:300px;
+
+    margin:auto;
+
+}
+
+/* ==========================================
+   OPEN EFFECT
+========================================== */
+
+.envelope.open{
+
+    transform:translateY(-6px);
+
+}
+/* ==========================================
+   HEART
+========================================== */
+
+.heart{
+
+    position:absolute;
+
+    font-size:24px;
+
+    opacity:0;
+
+    animation:heartFloat 3s ease-out forwards;
+
+}
+
+/* ==========================================
+   HEART ANIMATION
+========================================== */
+
+@keyframes heartFloat{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            translateY(0)
+            scale(.5);
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translateY(-260px)
+            translateX(var(--moveX))
+            scale(1.6)
+            rotate(20deg);
+
+    }
+
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+@keyframes bgMove{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+@keyframes sparkle{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-300px);
+
+    }
+
+}
+
+/* ==========================================
+   TEXT ANIMATION
+========================================== */
+
+.paper h1,
+.paper p{
+
+    animation:fadeIn .8s ease both;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width:768px){
+
+    .envelope{
+
+        width:340px;
+        height:270px;
+
+    }
+
+    .envelope-body{
+
+        height:190px;
+
+    }
+
+    .flap{
+
+        height:120px;
+
+    }
+
+    .letter{
+
+        left:22px;
+        right:22px;
+
+        height:220px;
+
+        transform:translateY(160px);
+
+    }
+
+    .envelope.open .letter{
+
+        transform:translateY(-60px);
+
+    }
+
+    .paper{
+
+        padding:22px;
+
+    }
+
+    .paper h1{
+
+        font-size:24px;
+
+    }
+
+    .paper p{
+
+        font-size:15px;
+
+        line-height:1.8;
+
+    }
+
+}
+
+@media (max-width:430px){
+
+    .container{
+
+        transform:scale(.88);
+
+    }
+
+}
+
+/* ==========================================
+   PERFORMANCE
+========================================== */
+
+.envelope,
+.flap,
+.letter,
+.paper,
+.seal{
+
+    will-change:transform;
+
+}
+
+/* ==========================================
+   FINISH
+========================================== */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        radial-gradient(
+
+            circle at center,
+
+            rgba(255,255,255,.10),
+
+            transparent 70%
+
+        );
+
+}
